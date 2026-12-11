@@ -171,7 +171,7 @@ jobs:
         # yamllint disable-line rule:line-length
         uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960  # v2.90.13
         with:
-          tool: cargo-deny@0.21.0
+          tool: cargo-deny@0.22.3
       - name: Verify dependency licences
         if: github.event.pull_request.draft != true
         run: sh scripts/deny-check.sh
