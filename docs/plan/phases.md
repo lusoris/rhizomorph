@@ -5,11 +5,11 @@ SPDX-License-Identifier: EUPL-1.2
 -->
 # Rhizomorph phase plan
 
-The plan is a graph. Each node is a phase with a deliverable and an exit
-check. A phase is done when its exit check passes; a check that names a
-test names the test that phase writes. No engine code exists yet, so every
-command and test name below is planned, not run. The plan restates a design
-input by the operator; versions come from [`../concept.md`](../concept.md).
+The [Rust kernel and adapter](https://github.com/lusoris/rhizomorph/tree/main/crates)
+belong to P1. [Run a kernel test](../index.md#try-the-kernel) to see how
+command priority works. Each phase lists the checks required to finish it.
+A listed command describes a requirement. Its presence here does not mean
+the check has passed. See the [design](../concept.md) for version choices.
 
 Each test list uses three kinds: **positive** (it works as intended),
 **negative** (bad input or failure is refused or contained) and **boundary**
