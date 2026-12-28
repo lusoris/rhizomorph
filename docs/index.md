@@ -8,11 +8,37 @@ SPDX-License-Identifier: EUPL-1.2
 
 # rhizomorph
 
-rhizomorph is a planned local-first smart-home and building-automation engine:
-a Rust core with a SvelteKit interface ([concept](concept.md)).
+rhizomorph decides which command takes priority when several automations
+control the same device. Its Rust kernel runs locally.
 
-**Status: design.** There is no engine code and no release yet. Code follows
-the [phase plan](plan/phases.md), starting with P1.
+## Try the kernel
+
+Clone [the repository](https://github.com/lusoris/rhizomorph) and run this
+test from its root with Rust installed. No devices are required.
+
+```bash
+cargo test --locked -p kernel \
+  --test positive \
+  relinquish_winning
+```
+
+The test shows how the next command takes over when the highest-priority
+command releases its slot. Read the [test source](https://github.com/lusoris/rhizomorph/blob/main/crates/kernel/tests/positive.rs)
+or explore the [priority rules](concept.md).
+
+The kernel and its standard library adapter are available as source.
+The complete home automation controller and SvelteKit interface are
+[planned](plan/phases.md). There is no release yet.
+
+## Where to start
+
+| Page | What it covers |
+| :--- | :--- |
+| [Concept](concept.md) | Design, research, prior art and unverified points. |
+| [Phase plan](plan/phases.md) | Order of work and exit checks. |
+| [Hardware plan](plan/hardware.md) | Stages H0 to H3, entry conditions and exit checks. |
+| [Decision records](adr/README.md) | Architectural decisions and their status. |
+| [Contributing](../CONTRIBUTING.md) | Standards, testing and local verification. |
 
 ## The name
 
@@ -32,13 +58,3 @@ food away from the place it already feeds on.
 
 Source for the biology: the Wikipedia articles "Mycelial cord" and
 "Armillaria", read 2026-11-18.
-
-## Where to start
-
-| Page | What it covers |
-| :--- | :--- |
-| [Concept](concept.md) | Design, research, prior art and unverified points. |
-| [Phase plan](plan/phases.md) | Order of work and exit checks. |
-| [Hardware plan](plan/hardware.md) | Stages H0 to H3, entry conditions and exit checks. |
-| [Decision records](adr/README.md) | Architectural decisions and their status. |
-| [Contributing](../CONTRIBUTING.md) | Standards, testing and local verification. |

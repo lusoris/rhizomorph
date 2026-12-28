@@ -55,6 +55,12 @@ jobs:
       - name: Run workspace tests
         if: github.event.pull_request.draft != true
         run: cargo test --workspace --locked
+      - name: Install the minimum supported Rust toolchain
+        if: github.event.pull_request.draft != true
+        run: rustup toolchain install 1.100.0
+      - name: Check both crates on the minimum supported Rust version
+        if: github.event.pull_request.draft != true
+        run: cargo +1.100.0 check --workspace --locked
       - name: Replay the mutation gate checks
         if: github.event.pull_request.draft != true
         timeout-minutes: 2

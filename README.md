@@ -1,62 +1,38 @@
 <!-- markdownlint-disable MD013 MD033 MD041 -->
 
+# rhizomorph
+
+rhizomorph is a Rust kernel that decides which command takes priority when several automations control the same device.
+
+[![Release](https://img.shields.io/static/v1?label=release&message=unreleased&style=for-the-badge&color=6e7781&labelColor=111a35)](docs/plan/phases.md)
+[![Docs](https://img.shields.io/github/actions/workflow/status/lusoris/rhizomorph/pages.yml?branch=main&event=push&style=for-the-badge&labelColor=111a35&label=Docs)](https://github.com/lusoris/rhizomorph/actions/workflows/pages.yml)
+[![License](https://img.shields.io/badge/License-EUPL--1.2-3b82f6?style=for-the-badge&labelColor=111a35)](LICENSE)
+
 <div align="center">
 
   <img src="docs/assets/rhizomorph-readme-banner.svg" alt="rhizomorph: local-first smart-home and building-automation engine" height="120" />
 
-  <!-- README-STANDARD badge block: one group, fixed order -->
-  <!-- 1 release/version -->
-  [![Release](https://img.shields.io/static/v1?label=release&message=none%20yet%20%C2%B7%20design&style=for-the-badge&color=6e7781&labelColor=111a35)](docs/plan/phases.md)
-  <!-- 2 CI/build -->
-  [![REUSE](https://img.shields.io/github/actions/workflow/status/lusoris/rhizomorph/reuse.yml?branch=main&event=push&style=for-the-badge&labelColor=111a35&label=REUSE)](https://github.com/lusoris/rhizomorph/actions/workflows/reuse.yml)
-  [![Docs](https://img.shields.io/github/actions/workflow/status/lusoris/rhizomorph/pages.yml?branch=main&event=push&style=for-the-badge&labelColor=111a35&label=Docs)](https://github.com/lusoris/rhizomorph/actions/workflows/pages.yml)
-  <!-- 3 security/scorecard -->
-  [![Security policy](https://img.shields.io/badge/Security-Policy-3b82f6?style=for-the-badge&labelColor=111a35)](SECURITY.md)
-  [![CodeRabbit](https://img.shields.io/badge/Reviews-CodeRabbit-8b5cf6?style=for-the-badge&logo=coderabbit&logoColor=white&labelColor=111a35)](.coderabbit.yaml)
-  [![Copilot](https://img.shields.io/badge/Reviews-Copilot-8b5cf6?style=for-the-badge&logo=githubcopilot&logoColor=white&labelColor=111a35)](.github/rulesets/main.json)
-  <!-- 4 standards -->
-  [![HISS-21](https://img.shields.io/badge/Standards-HISS--21-06b6d4?style=for-the-badge&logo=nasa&labelColor=111a35)](AGENTS.md)
-  [![Conventional Commits](https://img.shields.io/badge/Commits-Conventional-8b5cf6?style=for-the-badge&logo=conventionalcommits&logoColor=white&labelColor=111a35)](CONTRIBUTING.md)
-  <!-- 5 licence -->
-  [![License](https://img.shields.io/badge/License-EUPL--1.2-3b82f6?style=for-the-badge&labelColor=111a35)](LICENSE)
-  <!-- 6 support -->
-  [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub-8b5cf6?style=for-the-badge&logo=githubsponsors&logoColor=white&labelColor=111a35)](https://github.com/sponsors/lusoris)
-  [![Discord](https://img.shields.io/badge/Discord-join-8b5cf6?style=for-the-badge&labelColor=111a35&logo=discord&logoColor=white)](https://discord.gg/xrNmh56vb7)
-
-  **Local-first smart-home and building-automation engine: a Rust core with a SvelteKit interface.**
-
-  *Design stage: no engine code and no release yet; code follows the phase plan, starting with P1.*
-
 </div>
 
-rhizomorph is a local-first smart-home and building-automation engine with a
-Rust core and a SvelteKit interface. It is at the design stage: there is no
-engine code and no release yet; code follows the
-[phase plan](docs/plan/phases.md), starting with P1. The
-[concept](docs/concept.md) and the [decision records](docs/adr/README.md),
-each with its status, are under [`docs/`](docs/). The design input is by the
-operator; the documents in this repository are written from it.
-
-<a id="name"></a>
-
-A **rhizomorph** is a root-like cord of bundled fungal hyphae. A fungus grows
-these cords to carry nutrients over long distances and to explore for new
-food away from the place it already feeds on.
-
-- **Origin:** Greek *rhiza* (root) and *morphe* (form): "root-form".
-- **Pronunciation:** RY-zo-morf.
-- **The honey fungus:** *Armillaria*, the honey fungus, spreads from tree to
-  tree through the soil along its rhizomorphs. One *Armillaria ostoyae* in
-  Oregon covers more than 8.8 square kilometres.
-- **Why this name:** an analogy, not a claim: like a fungal network, the
-  engine grows by adding small isolated parts and falls back to another path
-  when one fails. [`docs/fungal-mapping.md`](docs/fungal-mapping.md) lists
-  each part of the analogy and which ones have no component yet.
-
-Source for the biology: the Wikipedia articles "Mycelial cord" and
-"Armillaria", read 2026-11-18.
-
 **[Documentation](https://lusoris.github.io/rhizomorph/)** · [Documentation source](docs/)
+
+The [kernel](crates/kernel/src/lib.rs) and its [standard library adapter](crates/kernel-std/src/lib.rs)
+are available as source. The complete home automation controller and
+SvelteKit interface are [planned](docs/plan/phases.md). There is no release yet.
+
+## Try the kernel
+
+With Rust installed, run this test from the repository root.
+
+```bash
+cargo test --locked -p kernel \
+  --test positive \
+  relinquish_winning
+```
+
+The [test](crates/kernel/tests/positive.rs) gives two commands different
+priorities. When the winning command releases its slot, the other command
+takes over. You can try this without connecting a device.
 
 ## Why rhizomorph
 
@@ -80,12 +56,10 @@ gets a decision record before any code implements it.
 
 ## Get started
 
-1. Read [Name](#name) for what the project is called and why.
-2. Read [What it is meant to become](#what-it-is-meant-to-become) for the
-   goal and the three faults it sets out to avoid.
-3. Read [`docs/concept.md`](docs/concept.md) for the design, then
-   [`docs/plan/phases.md`](docs/plan/phases.md) for the order of work.
-4. To contribute, read [`CONTRIBUTING.md`](CONTRIBUTING.md), then run the
+1. Read the [design](docs/concept.md) to see how the controller handles a
+   failed integration or competing commands.
+2. Check the [phase plan](docs/plan/phases.md) for what comes first.
+3. To contribute, read [`CONTRIBUTING.md`](CONTRIBUTING.md), then run the
    repository gate once:
 
    ```bash
@@ -149,6 +123,8 @@ decision is accepted yet.
 
 | Path | Purpose |
 | :--- | :--- |
+| [`crates/kernel`](crates/kernel/) | Priority rules, leases and change notifications |
+| [`crates/kernel-std`](crates/kernel-std/) | Locking and monotonic timestamps |
 | [`AGENTS.md`](AGENTS.md) | The one canonical rule file for coding agents; the per-client files are compiled from it |
 | [`.standards.yaml`](.standards.yaml) | Declared governance policy of this repository |
 | [`Makefile`](Makefile) | `make verify-all`, the repository gate |
@@ -191,10 +167,38 @@ CERN-OHL-W-2.0 ([ADR-0008](docs/adr/0008-hardware-licence.md)) and are planned
 for a separate hardware repository, to be created at the start of H2
 ([ADR-0009](docs/adr/0009-hardware-repository.md)).
 
-[Praetor](https://github.com/cordanaLLM/praetor) is the governance engine that
+[Praetor](https://github.com/tekmora/praetor) is the governance engine that
 wrote the agent rules, hooks and gate in this repository.
 
+## Name
+
+A **rhizomorph** is a root-like cord of bundled fungal hyphae. A fungus grows
+these cords to carry nutrients over long distances and to explore for new
+food away from the place it already feeds on.
+
+- **Origin:** Greek *rhiza* (root) and *morphe* (form): "root-form".
+- **Pronunciation:** RY-zo-morf.
+- **The honey fungus:** *Armillaria*, the honey fungus, spreads from tree to
+  tree through the soil along its rhizomorphs. One *Armillaria ostoyae* in
+  Oregon covers more than 8.8 square kilometres.
+- **Why this name:** an analogy, not a claim: like a fungal network, the
+  engine grows by adding small isolated parts and falls back to another path
+  when one fails. [`docs/fungal-mapping.md`](docs/fungal-mapping.md) lists
+  each part of the analogy and which ones have no component yet.
+
+Source for the biology: the Wikipedia articles "Mycelial cord" and
+"Armillaria", read 2026-11-18.
+
 ## Standards and governance
+
+[![REUSE](https://img.shields.io/github/actions/workflow/status/lusoris/rhizomorph/reuse.yml?branch=main&event=push&style=for-the-badge&labelColor=111a35&label=REUSE)](https://github.com/lusoris/rhizomorph/actions/workflows/reuse.yml)
+[![Security policy](https://img.shields.io/badge/Security-Policy-3b82f6?style=for-the-badge&labelColor=111a35)](SECURITY.md)
+[![CodeRabbit](https://img.shields.io/badge/Reviews-CodeRabbit-8b5cf6?style=for-the-badge&logo=coderabbit&logoColor=white&labelColor=111a35)](.coderabbit.yaml)
+[![Copilot](https://img.shields.io/badge/Reviews-Copilot-8b5cf6?style=for-the-badge&logo=githubcopilot&logoColor=white&labelColor=111a35)](.github/rulesets/main.json)
+[![HISS-21](https://img.shields.io/badge/Standards-HISS--21-06b6d4?style=for-the-badge&logo=nasa&labelColor=111a35)](AGENTS.md)
+[![Conventional Commits](https://img.shields.io/badge/Commits-Conventional-8b5cf6?style=for-the-badge&logo=conventionalcommits&logoColor=white&labelColor=111a35)](CONTRIBUTING.md)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub-8b5cf6?style=for-the-badge&logo=githubsponsors&logoColor=white&labelColor=111a35)](https://github.com/sponsors/lusoris)
+[![Discord](https://img.shields.io/badge/Discord-join-8b5cf6?style=for-the-badge&labelColor=111a35&logo=discord&logoColor=white)](https://discord.gg/xrNmh56vb7)
 
 [AGENTS.md](AGENTS.md) declares this repository's governance standards.
 

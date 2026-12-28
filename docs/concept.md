@@ -33,8 +33,8 @@ one branch is damaged; [`fungal-mapping.md`](fungal-mapping.md) lists which
 parts of that picture map to which component, all as analogy. The
 [`README.md`](../README.md#name) gives the same explanation.
 
-Status: there is no engine code and no release. The plan is in
-[`plan/phases.md`](plan/phases.md).
+The [kernel and adapter](index.md#try-the-kernel) are available as Rust source.
+The full controller remains on the [roadmap](plan/phases.md).
 
 ## Research
 
@@ -131,7 +131,8 @@ What it costs:
 - **No numbers on own hardware.** The storage benchmark figures are the redb
   author's, on the author's hardware. Nothing about latency, memory use or
   throughput of rhizomorph has been measured.
-- **No engine code.** Every competitor below ships; this repository does not.
+- **No public release.** You can test the kernel from source. The full
+  controller is still in development.
 
 ## Market and prior art
 
