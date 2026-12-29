@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 Owner <owner@example.org>
+# SPDX-License-Identifier: EUPL-1.2
+---
+name: Lock cutoff
+
+on:
+  push:
+    branches: [horistes-sample]
+
+permissions: {}
+
+jobs:
+  good:
+    name: Good lock passes
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: plurano/horistes/actions/lock-cutoff@62654f0a9ea3800fa66e69fed5212117781182d1 # release-please--branches--main--components--horistes
+
+  planted:
+    name: Lock without a cutoff fails
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Take the cutoff out of the lock header
+        run: |
+          sed -i 's/ --exclude-newer=P3D//' requirements/tools.txt
+          if grep -q 'exclude-newer' requirements/tools.txt; then exit 1; fi
+      - id: check
+        uses: plurano/horistes/actions/lock-cutoff@62654f0a9ea3800fa66e69fed5212117781182d1 # release-please--branches--main--components--horistes
+        continue-on-error: true
+      - name: Fail unless the check failed
+        env:
+          OUTCOME: ${{ steps.check.outcome }}
+        run: test "$OUTCOME" = failure
