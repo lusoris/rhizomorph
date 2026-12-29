@@ -175,7 +175,7 @@ jobs:
       - name: Install cargo-deny
         if: github.event.pull_request.draft != true
         # yamllint disable-line rule:line-length
-        uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87  # v2.91.8
+        uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e  # v2.91.9
         with:
           tool: cargo-deny@0.22.3
       - name: Verify dependency licences
@@ -213,7 +213,7 @@ jobs:
       - name: Install cargo-mutants
         if: github.event.pull_request.draft != true
         # yamllint disable-line rule:line-length
-        uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87  # v2.91.8
+        uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e  # v2.91.9
         with:
           tool: cargo-mutants@27.1.0
       # yamllint disable-line rule:line-length
