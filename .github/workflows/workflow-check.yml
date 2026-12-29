@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 Owner <owner@example.org>
+# SPDX-License-Identifier: EUPL-1.2
+---
+# Workflow check: lint workflows with actionlint and verify action pins with zizmor.
+# The job is the shared workflow of plurano/horistes, named by commit.
+name: Workflow check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [horistes-sample]
+  merge_group:
+
+permissions: {}
+
+concurrency:
+  group: workflow-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  workflow-check:
+    name: Workflow check
+    permissions:
+      contents: read
+    uses: plurano/horistes/.github/workflows/workflow-check.yml@fe848157da3e6e4f63017045f43235099f8ff1c6 # v0.1.0
+    with:
+      runner: ubuntu-24.04
+
+  # The forge reports the calling job above only as "Workflow check / Workflow check",
+  # never as "Workflow check". This job reports "Workflow check" and fails unless the
+  # workflow check passed; it runs under always() so a failed or cancelled check
+  # still reports here.
+  result:
+    name: Workflow check
+    needs: workflow-check
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Fail unless the workflow check passed
+        if: needs.workflow-check.result != 'success'
+        shell: bash
+        run: |
+          echo "The workflow check did not pass."
+          exit 1
