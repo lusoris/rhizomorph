@@ -12,6 +12,8 @@ version = 1
 path = [
     "README.md",
     "docs/requirements.txt",
+    "docs/assets/readme.png",
+    "docs/assets/readme-phone.png",
     ".gitignore",
     "renovate.json",
     "Cargo.lock",

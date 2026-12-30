@@ -10,7 +10,10 @@ rhizomorph is a Rust kernel that decides which command takes priority when sever
 
 <div align="center">
 
-  <img src="docs/assets/rhizomorph-readme-banner.svg" alt="rhizomorph: local-first smart-home and building-automation engine" height="120" />
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/readme-phone.png">
+  <img src="docs/assets/readme.png" width="100%" alt="A house connected to its greenhouse by underground roots">
+</picture>
 
 </div>
 
