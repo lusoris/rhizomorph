@@ -12,7 +12,7 @@ rhizomorph is a Rust kernel that decides which command takes priority when sever
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/assets/readme-phone.png">
-  <img src="docs/assets/readme.png" width="100%" alt="A house connected to its greenhouse by underground roots">
+  <img src="docs/assets/readme.png" width="100%" alt="rhizomorph — a home that runs itself. A house connected to its greenhouse by underground roots.">
 </picture>
 
 </div>
